@@ -13,7 +13,14 @@ import config
 
 
 class DatabaseManager:
-    """Manages all interactions with the SQLite database."""
+    """Manages all interactions with the SQLite database (or MongoDB when MONGODB_URI is set)."""
+
+    def __new__(cls, db_path: Optional[Path] = None):
+        if cls is DatabaseManager and db_path is None and getattr(config, "MONGODB_URI", ""):
+            from database.mongo_manager import MongoDatabaseManager
+
+            return MongoDatabaseManager()
+        return super().__new__(cls)
 
     def __init__(self, db_path: Optional[Path] = None):
         self.db_path = str(db_path if db_path else getattr(config, "ATTENDANCE_DB_PATH", config.DB_PATH))

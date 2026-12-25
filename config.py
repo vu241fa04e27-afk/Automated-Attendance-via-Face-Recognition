@@ -13,6 +13,8 @@ BASE_DIR = Path(__file__).resolve().parent
 DATABASE_DIR = BASE_DIR / "database"
 DB_PATH = Path(os.environ["DB_PATH"]) if os.environ.get("DB_PATH") else DATABASE_DIR / "violations.db"
 ATTENDANCE_DB_PATH = DATABASE_DIR / "attendance.db"
+MONGODB_URI = os.environ.get("MONGODB_URI", "")
+MONGODB_DB_NAME = os.environ.get("MONGODB_DB_NAME", "attendance_db")
 
 # Data & Model directories
 DATASET_DIR = BASE_DIR / "dataset"
